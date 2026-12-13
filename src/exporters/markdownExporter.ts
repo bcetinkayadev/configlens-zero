@@ -1,0 +1,5 @@
+import type { AuditResult } from '../core/schema';
+export function exportMarkdown(result: AuditResult): string {
+  const f = result.findings;
+  return `# ConfigLens Zero — Security Audit\n\n- **Asset:** ${result.config.hostname ?? 'Unknown host'} (${result.config.vendor})\n- **Generated:** ${result.generatedAt}\n- **Profile:** ${result.profile}\n- **Security score:** ${result.score}/100\n- **Findings:** ${f.length}\n\n## Category scores\n\n${Object.entries(result.categoryScores).map(([k, v]) => `- ${k}: ${v}/100`).join('\n')}\n\n## Findings\n\n${f.length ? f.map(x => `### ${x.severity.toUpperCase()} — ${x.title}\n\n${x.description}\n\n- Rule: \`${x.ruleId}\`\n- Lines: ${x.lineStart}–${x.lineEnd}\n- Recommendation: ${x.recommendation}\n- Evidence: ${x.evidence.join('; ')}\n- Compliance: ${x.compliance.map(c => `${c.framework} ${c.control}`).join(', ')}\n`).join('\n') : 'No findings detected.'}\n\n> This report is generated locally by ConfigLens Zero. Validate parser coverage and findings against the authoritative device configuration before making production changes.\n`;
+}
