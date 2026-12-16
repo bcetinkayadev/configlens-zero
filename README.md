@@ -103,7 +103,8 @@ The UI's zero-upload badge describes **configuration content**, not all browser 
 
 ## Live demo
 
-A hosted demo becomes available at the GitHub Pages URL shown in the repository **Settings → Pages** after the first successful deployment workflow. The repository maintainer should add that exact URL here once the repository is published; no placeholder domain is advertised as an active deployment.
+https://bcetinkayadev.github.io/configlens-zero
+Proje 2
 
 ## GitHub Pages deployment
 
