@@ -1,134 +1,76 @@
-# ConfigLens Zero
+<div align="center">
+  <img src="web/brand.svg" width="72" alt="">
+  <h1>BTester</h1>
+  <p>Windows güvenlik ayarları için 80 yerel kontrol · 8 kategori · Türkçe rapor</p>
+  <p><strong><a href="https://bcetinkayadev.github.io/configlens-zero/#baslat">Canlı demoyu başlat</a></strong> &nbsp; · &nbsp; <strong><a href="https://github.com/bcetinkayadev/configlens-zero/raw/refs/heads/main/downloads/BTester-Windows-x64.zip">Windows x64 için indir</a></strong> &nbsp; · &nbsp; <a href="downloads/SHA256SUMS.txt">SHA-256</a> &nbsp; · &nbsp; <a href="LICENSE">MIT lisansı</a></p>
+</div>
 
-**Browser-local security review for network and server configuration files.** ConfigLens Zero parses supported configuration formats, normalizes key objects, runs defensive configuration checks, identifies selected rule shadowing and zone leaks, compares two snapshots, and exports findings — without uploading configuration content.
+**Demoyu dene.** Bağlantıya tıkladığında tarayıcıda kurgusal bir Windows 11 raporu açılır. **Yüksek** kutusunu seç, bir bulguya tıklayıp öneriyi oku. **Örnek değişimi gör** ile iki örnek raporda durumu değişen kontrolleri karşılaştır. Demo bilgisayarına erişmez.
 
-> **Privacy boundary:** The application has no application backend, database, analytics SDK, remote parser API, or configuration upload endpoint. The production Content Security Policy sets `connect-src 'none'`. Initial website/static-asset downloads still occur when opening the hosted app; configuration text is kept in browser memory and is not sent with those requests. For offline use, open the app once and then disconnect.
+**Kendi bilgisayarını denetle.** BTester yalnızca çalıştığı bilgisayardaki ayarları okur. Güvenlik ilkelerini değiştirmez ve raporunu bir sunucuya göndermez.
 
-## Features
+> **1.0.0-rc.1** imzasız bir ön sürümdür. Windows x64 ve .NET Framework 4.8 için derlendi. Gerçek bir Windows bilgisayarındaki denetim akışı henüz doğrulanmadı. Önce kurumunun onayladığı bir test cihazında dene. Güvenlik uyarıları alırsan BT ekibine danış.
 
-- **Local-only analysis:** parsers and audit engine execute in a dedicated Web Worker. No configuration is sent through a request body or remote API. The service worker performs same-origin GET requests only to cache static application assets for offline use; there are no analytics or telemetry calls. Single-file and multi-file audits are supported (up to 10 files, 20 MiB per file, 60 MiB total).
-- **Normalized model:** interfaces, firewall rules, NAT, services, accounts, SNMP, VPN, logging/time settings, parse warnings and secret-pattern matches share a normalized TypeScript model.
-- **Parsers:** FortiGate hierarchical `config/edit/set/next/end`, RouterOS sections and line continuations, Cisco IOS-style interface/ACL/user/service statements, Ruijie extensions, pfSense/OPNsense XML, Linux SSHD/iptables/UFW text, and a generic pattern scanner.
-- **Defensive analysis:** clear-text management listeners, legacy SNMP, SSHv1, weak credential representations, broad administrative listeners, high-risk network services, wildcard permits, logging/NTP gaps, weak VPN/service algorithms, mathematically covered rules, and selected trust-zone/NAT paths.
-- **Context-aware review:** source restrictions, logging, IPS/UTM and rate limiting are surfaced as compensating controls. They can reduce finding severity but do not silently suppress evidence.
-- **Drift and baseline:** compare before/after findings by stable fingerprint; store accepted-risk exceptions locally with a reason and expiry; import/export `baseline.json`.
-- **Review-first remediation:** generates vendor-oriented CLI templates and rollback notes where the parsed context supports a safe template. Templates may contain placeholders and must be checked against the exact OS release and change plan; they are never executed by the app.
-- **Exports:** Markdown, JSON, CSV, SARIF 2.1.0, and a print-ready report (use the browser print dialog to save as PDF).
-- **Privacy view:** mask IPv4 addresses and credential-like values in the source pane and exported report data.
-- **Profiles and interface:** Enterprise / Factory, Data Center, SMB / Office and HomeLab weighting profiles; English/Turkish; dark/light themes.
-- **Offline-capable PWA:** service worker caches the application shell and same-origin static assets after the first visit.
+## İlk raporun
 
-## Architecture
+1. Windows paketini indir. ZIP dosyasının bulunduğu klasörde PowerShell ile `Get-FileHash .\BTester-Windows-x64.zip -Algorithm SHA256` çalıştır. Değeri [yayımlanan ilk satırla](downloads/SHA256SUMS.txt) karşılaştır. Eşleşmiyorsa dosyayı çalıştırma. Bu kontrol dosyanın bütünlüğünü sınar. Yayıncı imzası sağlamaz.
+2. ZIP dosyasını çıkar. Yalnızca yönetmeye yetkili olduğun cihazda `BTester.exe` dosyasını aç. Windows, bilgisayar ilkeleri ve güvenlik günlükleri gibi kısıtlı veriler için yönetici onayı ister.
+3. **Denetimi başlat** düğmesine tıkla. Tamamlandığında **Raporu aç** veya **Klasörü aç** seçeneğini kullan.
 
-```mermaid
-flowchart TD
-  A[User-selected local file or pasted text] --> B[Main thread: file handling and UI]
-  B -->|postMessage| C[Dedicated Web Worker]
-  C --> D[Vendor detector]
-  D --> E[Vendor parser]
-  E --> F[NormalizedConfig AST]
-  F --> G[Rule checks]
-  F --> H[Shadow analyzer]
-  F --> I[Zone and NAT analyzer]
-  F --> J[Drift engine]
-  G --> K[Risk scoring and remediation templates]
-  H --> K
-  I --> K
-  J --> K
-  K -->|structured result| B
-  B --> L[Local UI, baseline, exports]
+Her çalıştırma, işlemi çalıştıran hesabın `%LOCALAPPDATA%\BTester\Reports` dizininde ayrı bir klasör oluşturur.
+
+| Çıktı | İçerik ve kullanım |
+| --- | --- |
+| `Rapor.html` | Gözlemler ve öneriler. Güncel bir tarayıcıda çevrimdışı açılır. **PDF / Yazdır** seçeneği filtrelerden bağımsız olarak tüm kontrolleri içerir. |
+| `Ozet.json` | Biçim sürümü, kontrol kimlikleri ve durumlar. Raporda **Önceki özeti seç** ile aynı cihazın önceki sonucunu karşılaştır. |
+
+Web demosundaki **Özet aç** düğmesi de aynı JSON biçimini tarayıcıda işleyebilir. Dosya seçildiğinde içeriği sunucuya gönderilmez. Karşılaştırma yalnızca durum değişikliğini gösterir. Özetlerde cihaz kimliği bulunmadığından iki dosyanın aynı cihaza ait olduğunu sen doğrulamalısın.
+
+## Hangi ayarlara bakar?
+
+| Kategori | Kontrol | Örnekler |
+| --- | ---: | --- |
+| Windows ve güncellemeler | 8 | Güncelleme tarihleri, yeniden başlatma, WSUS |
+| Cihaz koruması | 7 | Secure Boot, TPM, BitLocker, bellek bütünlüğü |
+| Uç nokta koruması | 12 | Defender çalışma modu, koruma durumu, imza yaşı |
+| Güvenlik duvarı | 7 | Üç profil, varsayılan gelen trafik, RDP ve SMB kural kapsamı |
+| Hesap ve oturum | 14 | Yerel yöneticiler, disk bakım hakkı, hesap kilitleme |
+| Uzaktan erişim | 9 | RDP, kullanıcı onayı, NLA, oturum hakları |
+| Ağ protokolleri | 10 | SMB imzalama, eski TLS ilke değerleri, LLMNR |
+| İlkeler ve kayıtlar | 13 | Grup İlkesi sürüm farkları, LAPS ve güvenlik olayları |
+| **Toplam** | **80** | [Tüm kontroller ve öneriler](web/catalog.json) |
+
+## Sonuçları yorumlama
+
+- **Yüksek** sonuçları önce doğrula. Örneğin geniş bir gruba disk bakım hakkı tanımlanmışsa grup üyelerini, ilgili cihazı ve görev ihtiyacını incele. Bu bulgu tek başına yetki yükseltilebildiğini kanıtlamaz.
+- **İncele** sonuçlarını şirket politikanla karşılaştır. Başka bir antivirüs ürünü kullanılıyorsa Defender pasif olabilir.
+- **Belirsiz** sonuçlarda izin, sağlayıcı veya veri eksik olabilir. Bunlar uygun sayılmaz.
+- **Uygun** yalnızca ilgili ölçütün karşılandığını belirtir. **Bilgi** bağlam sağlar.
+
+Bu araç tüm güvenlik açıklarını bulamaz. CVE eşleştirmesi, ağ taraması, uzaktan erişim denemesi ve otomatik düzeltme yapmaz. GPO incelemesi bilgisayar kapsamındaki yerel sonuçlara, tanınan Türkçe ve İngilizce kalıplara dayanır. Grup denetimleri doğrudan üyelikleri ve yaygın grup adlarını inceler. Etkin izin hesabı yapmaz. Güvenlik duvarı özetleri açıkça tanımlanmış TCP/UDP portlarını ve belirli genel kaynak adreslerini kapsar. Bir izin kuralı dışarıdan erişimin mümkün olduğunu göstermez.
+
+## Veri güvenliği
+
+HTML raporu ve durum özeti kurum içi yapılandırmayı açığa çıkarabilir. Bunları GitHub'a veya hata bildirimlerine ekleme. BTester bilgisayar ilkeleri için Windows'un `gpresult` ve `secedit` araçlarını kullanır. Geçici çıktılar olağan bitişte silinir. İşlem zorla sonlandırılırsa `%LOCALAPPDATA%\BTester\temp` altında dosya kalabilir. Windows, hesap adlarını çözümlerken kendi etki alanı hizmetlerine başvurabilir.
+
+## Kaynaktan derleme
+
+Windows üzerinde .NET Framework 4.8 Developer Pack ile Visual Studio Build Tools kurulu bir Developer PowerShell penceresinde depo kökünden çalıştır.
+
+```powershell
+msbuild .\src\BTester.csproj /t:Rebuild /p:Configuration=Release
 ```
 
-### Project layout
+Çıktı `src\bin\Release\BTester.exe` olur. `tools\package.ps1` sürümü yeniden derler ve `downloads` altındaki ZIP ile sağlama toplamlarını yeniler. Derleme ve paketleme adımlarında yönetici yetkisi gerekmez.
 
-```text
-src/
-  core/       schema, IPv4/CIDR/port math, detector, baseline
-  parsers/    FortiGate, MikroTik, Cisco, Ruijie, pfSense, Linux, generic
-  engine/     audit orchestration, defensive rules, shadow/drift/zone/scoring/remediation
-  exporters/  Markdown, JSON/CSV, SARIF, CLI review bundle, print report, masking
-  workers/    audit.worker.ts
-  samples/    six synthetic device samples and before/after drift pair
-  tests/      Vitest parser, math, shadow and drift tests
-  components/ reusable UI components
-  i18n/       English and Turkish strings
-```
+Web uygulaması harici JavaScript paketi gerektirmez. Node.js 22 veya üzeriyle proje kökünde çalıştır.
 
-## Supported parser coverage
-
-| Family | Input patterns currently parsed | Notes |
-|---|---|---|
-| FortiGate / FortiOS | `system global`, interfaces, admin, SNMP communities, firewall policy, VIP, IPsec phase 1, syslog and NTP settings | Object names are retained as references; address objects are not recursively resolved from every FortiOS release. |
-| MikroTik RouterOS | `/ip address`, `/ip service`, `/ip firewall filter`, `/ip firewall nat`, `/interface vlan`, `/user`, `/snmp`, NTP and remote logging action | RouterOS exports vary by version; unrecognized properties remain in raw source. |
-| Cisco IOS / IOS-XE | interfaces, IPv4 addresses, access-list entries, VTY Telnet, HTTP, SSH version, usernames, SNMP, NTP/logging and selected crypto statements | ACL parsing focuses on common extended/standard forms. Complex object-groups, IPv6 ACLs, named service objects and platform-specific policy constructs require additional adapters. |
-| Ruijie RGOS | Cisco-like interfaces/ACLs plus web/Telnet service, webmaster, NFPP and port-security markers | Vendor-specific syntax varies across RGOS trains; check warnings and raw lines. |
-| pfSense / OPNsense | XML system, interfaces, filter rules, NAT, SNMP and OpenVPN | Uses native `DOMParser` when available and an offline-safe restricted XML tree reader in workers. XML-derived source line ranges are approximate. |
-| Linux | common `sshd_config` directives, `iptables-save` INPUT/FORWARD/OUTPUT rules, basic UFW status/rules, syslog/NTP markers | Does not attempt to emulate the complete netfilter ruleset or include-chain semantics. |
-| Generic | common service exposure, allow statements, SNMP community markers, weak crypto terms, secret/private-key patterns | Pattern findings are lower-confidence and must be reviewed in context. |
-
-## Quick start
-
-Requirements: Node.js 20 or newer and npm.
-
-```bash
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite. Select a demo, load one or multiple configuration text files, or paste text. Multi-file selections are analyzed sequentially in the Worker and can be inspected from the result tabs. Choose an environment profile and run the audit.
-
-Production build and local preview:
-
-```bash
-npm run test
-npm run build
-npm run preview
-```
-
-Core TypeScript-only check (does not require React/Vite packages):
-
-```bash
+```sh
 npm run typecheck:core
+npm test
+npm run build
 ```
 
-## Zero-upload verification
+`dist/index.html` ile yerel önizlemeyi aç. GitHub Actions, web testlerini çalıştırır ve `dist` içeriğini GitHub Pages üzerinde yayımlar. Bu işlem Windows cihazının denetimini çalıştırmaz.
 
-1. Open the hosted or locally served app.
-2. Open DevTools → **Network** and clear the request list.
-3. Load a demo or a local configuration file, run an audit, and export a report.
-4. Confirm that no request contains the configuration file, pasted text, finding evidence, or report contents. Production CSP also disallows application-originated connections through `connect-src 'none'`.
-5. For a stricter offline check, load the app once, disconnect the network, and reload. The service worker should serve previously cached same-origin assets.
-
-The UI's zero-upload badge describes **configuration content**, not all browser traffic. When first visiting a hosted deployment, the browser necessarily downloads the HTML, JavaScript, CSS and other static application assets from the hosting origin.
-
-## Live demo
-
-https://bcetinkayadev.github.io/configlens-zero
-Proje 2
-
-## GitHub Pages deployment
-
-1. Push the repository to GitHub and set the default branch to `main` (or adjust workflow branch filters).
-2. In **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
-3. Push to `main` or run the **Deploy to GitHub Pages** workflow manually.
-4. The Vite relative asset base (`./`) supports project-site paths.
-
-The CI workflows install dependencies, run Vitest and build the production bundle before deployment.
-
-## Interpreting findings safely
-
-ConfigLens Zero is a defensive review aid, not a certification product or a substitute for vendor-native validation. It cannot infer every object reference, routing path, implicit default, cloud control, or platform release-specific behavior from a partial text export. Parser warnings and line mappings should be reviewed. Test proposed changes in a lab or maintenance window, keep a verified backup, and validate the resulting policy on the target device. Do not apply generated CLI templates blindly.
-
-Secret-pattern detections are heuristic. The application avoids sending the detected values to a server, but a local report may still include identifying configuration data unless masking is enabled. Review exports before sharing them.
-
-## Verification status
-
-See [VERIFICATION.md](VERIFICATION.md) for checks completed in the delivery workspace and the dependency-backed test/build steps that still need to run in CI.
-
-## Security and privacy
-
-See [SECURITY.md](SECURITY.md) for the threat model, disclosure process and limitations. The app stores accepted-risk exceptions in browser `localStorage` only; clearing browser storage removes them. Compliance labels are thematic references, not a claim of benchmark certification or complete control-by-control conformance. The service worker caches static application assets, not selected configuration files or audit outputs.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+[Windows denetim kodu](src/Engine.cs) · [Masaüstü arayüzü](src/Desktop.cs) · [Rapor görüntüleyici](web/app.js) · [Test planı](docs/TEST.md)

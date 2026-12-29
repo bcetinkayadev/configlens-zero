@@ -1,0 +1,39 @@
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputType>WinExe</OutputType>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <AssemblyName>BTester</AssemblyName>
+    <RootNamespace>BTester</RootNamespace>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+    <CodePage>65001</CodePage>
+    <Optimize>true</Optimize>
+    <Deterministic>true</Deterministic>
+    <Prefer32Bit>false</Prefer32Bit>
+    <ApplicationIcon>btester.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Compile Include="Desktop.cs" />
+    <Compile Include="Engine.cs" />
+    <None Include="app.manifest" />
+    <Content Include="btester.ico" />
+    <EmbeddedResource Include="..\web\app.js"><LogicalName>app.js</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="..\web\catalog.json"><LogicalName>catalog.json</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="..\web\report.html"><LogicalName>report.html</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="..\web\style.css"><LogicalName>style.css</LogicalName></EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

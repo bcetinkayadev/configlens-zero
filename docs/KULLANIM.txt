@@ -1,0 +1,20 @@
+BTester 1.0.0-rc.1 | Windows x64, .NET Framework 4.8
+https://btester.burak-eti-nk-3546.chatgpt.site/
+
+Bu ön sürüm imzasızdır. Yalnızca yetkili olduğunuz bilgisayarda ve kurumun
+yazılım politikasına uygun şekilde test edin. Güvenlik kontrollerini kapatmayın.
+ZIP paketini klasöre çıkarın. BTester.exe'yi açıp yönetici onayı verin.
+Denetimi başlat düğmesine tıklayın. Her kontrol, bulunduğunuz cihazı inceler.
+Denetim ilke veya güvenlik yapılandırmasını değiştirmez.
+
+Rapor.html dosyası tarayıcıda çevrimdışı açılır. Ozet.json dosyasında yalnızca
+kontrol kimliği, durum ve biçim sürümü bulunur. Bunlar da kurum içi bilgi
+içerebilir. Paylaşmadan önce gözden geçirin. Sonuç konumu
+%LOCALAPPDATA%\BTester\Reports
+
+Etki alanı adlarının çözümü ve Windows'un kendi servisleri ağla iletişim
+kurabilir. Geçici GPO ve güvenlik ilkesi dosyaları normal bitişte kaldırılır.
+Zorla kapatmada %LOCALAPPDATA%\BTester\temp altında dosya kalabilir.
+
+Yüksek öncelik doğrulama gerektirir. Belirsiz sonuç eksik veridir.
+Dış ağ, diğer bilgisayarlar ve CVE eşlemesi kapsam dışındadır.

@@ -1,0 +1,10 @@
+import {readFileSync as read,writeFileSync as write,copyFileSync as copy,mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const zip='BTester-Windows-x64.zip',sha=createHash('sha256').update(read('downloads/'+zip)).digest('hex');
+if(!read('downloads/SHA256SUMS.txt','utf8').startsWith(sha+'  '+zip)) throw Error('Package hash mismatch');
+mkdirSync('dist',{recursive:true});
+for(const file of ['app.js','style.css','shield.svg','brand.svg','sw.js']) copy('web/'+file,'dist/'+file);
+copy('downloads/'+zip,'dist/'+zip);
+copy('downloads/SHA256SUMS.txt','dist/SHA256SUMS.txt');
+write('dist/index.html',read('web/index.html','utf8').replace('__DIGEST__',sha));
+write('dist/catalog.js','window.catalog='+JSON.stringify(JSON.parse(read('web/catalog.json','utf8')))+';\n');

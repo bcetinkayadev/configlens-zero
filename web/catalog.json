@@ -1,0 +1,402 @@
+{
+  "os": [
+    "Windows ve güncellemeler",
+    "Windows sürümü",
+    "Sürümün Microsoft destek süresini ve kurumun yükseltme takvimini doğrulayın."
+  ],
+  "uptime": [
+    "Windows ve güncellemeler",
+    "Son açılış",
+    "Bekleyen güncellemelerle birlikte değerlendirin."
+  ],
+  "domain": [
+    "Windows ve güncellemeler",
+    "Etki alanı üyeliği",
+    "Entra ID ve MDM kayıtları bu kontrolün kapsamı dışındadır."
+  ],
+  "search": [
+    "Windows ve güncellemeler",
+    "Güncelleme araması",
+    "Windows Update bağlantısını ve kurumsal güncelleme kaynağını inceleyin."
+  ],
+  "install": [
+    "Windows ve güncellemeler",
+    "Son güncelleme kurulumu",
+    "Bu tarih yama listesinin eksiksiz olduğunu göstermez. Kurumsal envanterle karşılaştırın."
+  ],
+  "reboot": [
+    "Windows ve güncellemeler",
+    "Yeniden başlatma",
+    "Bekleyen kurulumu uygun bir bakım penceresinde tamamlayın."
+  ],
+  "au": [
+    "Windows ve güncellemeler",
+    "Otomatik güncelleme ilkesi",
+    "NoAutoUpdate değerinin 0 olması otomatik güncellemeyi bu ilke üzerinden engellemez."
+  ],
+  "wsus": [
+    "Windows ve güncellemeler",
+    "WSUS bağlantısı",
+    "Güncelleme meta verilerinin aktarımı için TLS yapılandırmasını denetleyin."
+  ],
+  "boot": [
+    "Cihaz koruması",
+    "Güvenli Önyükleme",
+    "UEFI desteğini ve kayıtlı durumu Sistem Bilgisi üzerinden doğrulayın."
+  ],
+  "tpm": [
+    "Cihaz koruması",
+    "TPM",
+    "Üretici yazılımını ve TPM hazırlık durumunu gözden geçirin. Yalnız etkinlik bayrağı okunur."
+  ],
+  "bitlocker": [
+    "Cihaz koruması",
+    "Sistem diski koruması",
+    "BitLocker korumasının askıya alınmadığını ve kurtarma bilgilerinin güvenle saklandığını doğrulayın."
+  ],
+  "vbs": [
+    "Cihaz koruması",
+    "Sanallaştırma tabanlı güvenlik",
+    "VBS uyumluluğunu ve etkin ilkeyi doğrulayın."
+  ],
+  "guard": [
+    "Cihaz koruması",
+    "Credential Guard",
+    "Cihaz rolünü ve eski uygulamalarla uyumluluğu değerlendirin."
+  ],
+  "memory": [
+    "Cihaz koruması",
+    "Bellek bütünlüğü",
+    "Uyumsuz sürücü raporlarını ve kurumsal cihaz politikasını inceleyin."
+  ],
+  "appctrl": [
+    "Cihaz koruması",
+    "Uygulama denetimi",
+    "Kullanıcı modundaki kod bütünlüğü ilkesini onaylı yazılım listenizle karşılaştırın."
+  ],
+  "av": [
+    "Uç nokta koruması",
+    "Defender çalışma modu",
+    "Başka bir ürün birincil korumayı sağlıyorsa kendi konsolunu kullanın. Pasif Defender modu tek başına korumasızlık anlamına gelmez."
+  ],
+  "realtime": [
+    "Uç nokta koruması",
+    "Gerçek zamanlı koruma",
+    "Windows Güvenliği üzerinden anlık korumayı ve merkezi atamasını kontrol edin."
+  ],
+  "behavior": [
+    "Uç nokta koruması",
+    "Davranış izleme",
+    "Defender davranış izleme ilkesini doğrulayın."
+  ],
+  "ioav": [
+    "Uç nokta koruması",
+    "İndirilen dosya koruması",
+    "İndirilen dosyaların ve eklerin taranmasını inceleyin."
+  ],
+  "tamper": [
+    "Uç nokta koruması",
+    "Kurcalamaya karşı koruma",
+    "Kritik koruma ayarlarının istenmeyen değişikliklere karşı korunduğunu doğrulayın."
+  ],
+  "access": [
+    "Uç nokta koruması",
+    "Erişim anında koruma",
+    "Dosya erişimindeki antivirüs korumasını kontrol edin."
+  ],
+  "engine": [
+    "Uç nokta koruması",
+    "Defender hizmeti",
+    "Birincil güvenlik ürününün düzgün çalıştığını doğrulayın."
+  ],
+  "signatures": [
+    "Uç nokta koruması",
+    "Güvenlik bilgisi güncelliği",
+    "İmza güncelleme kaynağını ve son başarılı güncellemeyi kontrol edin."
+  ],
+  "quick": [
+    "Uç nokta koruması",
+    "Son hızlı tarama",
+    "Sonuçları kurumun tarama sıklığı ile karşılaştırın."
+  ],
+  "pua": [
+    "Uç nokta koruması",
+    "İstenmeyen uygulamalar",
+    "İstenmeyen uygulama ilkesini uyumluluk testinden sonra uygulayın."
+  ],
+  "network": [
+    "Uç nokta koruması",
+    "Ağ koruması",
+    "Kurumun ağ koruması politikasını ve kullanılan başka koruma ürünlerini doğrulayın."
+  ],
+  "folders": [
+    "Uç nokta koruması",
+    "Denetimli klasör erişimi",
+    "Önce gerekli uygulamaları ve denetim kayıtlarını inceleyin."
+  ],
+  "domainfw": [
+    "Güvenlik duvarı",
+    "Etki alanı profili",
+    "Profil açık ve varsayılan gelen trafik engelli olmalı. İstisnalar ayrıca değerlendirilir."
+  ],
+  "privatefw": [
+    "Güvenlik duvarı",
+    "Özel ağ profili",
+    "Profilin etkin olmasını ve eşleşmeyen gelen bağlantıların engellenmesini doğrulayın."
+  ],
+  "publicfw": [
+    "Güvenlik duvarı",
+    "Ortak ağ profili",
+    "Güvenilmeyen ağlarda güvenlik duvarını açık tutun ve gelen bağlantıları sınırlayın."
+  ],
+  "rules": [
+    "Güvenlik duvarı",
+    "Gelen izin kuralları",
+    "Sayı etkin gelen izin tanımlarını gösterir. Ağdan erişim, hizmetler ve engelleme kuralları ayrıca doğrulanmalıdır."
+  ],
+  "rdprule": [
+    "Güvenlik duvarı",
+    "RDP kaynak kapsamı",
+    "3389 içeren geniş kaynaklı kuralların uygulama, profil ve IPsec koşullarını kontrol edin. Yetkili yönetim ağlarıyla sınırlandırın."
+  ],
+  "smbrule": [
+    "Güvenlik duvarı",
+    "SMB kaynak kapsamı",
+    "445 içeren kurallarda kaynak ve yerel adres koşullarını inceleyin. İzinleri gerekli ağlarla sınırlayın."
+  ],
+  "widerule": [
+    "Güvenlik duvarı",
+    "Geniş port aralıkları",
+    "En az 1024 port kapsayan geniş kaynaklı tanımları uygulama sahibiyle doğrulayın."
+  ],
+  "uac": [
+    "Hesap ve oturum",
+    "Kullanıcı Hesabı Denetimi",
+    "Yönetici onay modunun etkin olduğunu merkezi ilke ve cihaz üzerinde doğrulayın."
+  ],
+  "desktop": [
+    "Hesap ve oturum",
+    "UAC güvenli masaüstü",
+    "Yükseltme onaylarının güvenli masaüstünde gösterildiğini doğrulayın."
+  ],
+  "idle": [
+    "Hesap ve oturum",
+    "Otomatik ekran kilidi",
+    "900 saniye örnek inceleme eşiğidir. Diğer ekran kilidi ilkeleri de geçerli olabilir."
+  ],
+  "anonymous": [
+    "Hesap ve oturum",
+    "Anonim erişim",
+    "Everyone izinlerinin anonim kullanıcılara eklenmesini gerektiren iş ihtiyacını gözden geçirin."
+  ],
+  "blank": [
+    "Hesap ve oturum",
+    "Yerel hesap kısıtlaması",
+    "Boş parolalı yerel hesapların yalnızca konsolla sınırlandırılmasını doğrulayın."
+  ],
+  "admins": [
+    "Hesap ve oturum",
+    "Yerel yöneticiler",
+    "Yerel yönetici yetkisi, bilgisayarın güvenlik ayarlarını değiştirmeye izin verebilir. Doğrudan üyeleri yetki listesiyle karşılaştırın. İç içe grupları ayrıca inceleyin."
+  ],
+  "guest": [
+    "Hesap ve oturum",
+    "Yerleşik konuk hesabı",
+    "Gereksiz konuk hesaplarını kapalı tutun."
+  ],
+  "accounts": [
+    "Hesap ve oturum",
+    "Yerel hesap politikası",
+    "Parola gereksiniminin olmaması, parolanın boş olduğunu göstermez. Hesapların görevlerini doğrulayın."
+  ],
+  "volume": [
+    "Hesap ve oturum",
+    "Disk bakım yetkisi",
+    "Disk birimi bakım işlemleri verilerin bütünlüğünü etkileyebilir. Atama tek başına bir kullanıcının yönetici olabildiğini göstermez. Grup üyelerini ve görev gereksinimini doğrulayın."
+  ],
+  "time": [
+    "Hesap ve oturum",
+    "Sistem saati yetkisi",
+    "Hatalı bir saat, oturum açmayı ve olay kayıtlarının sırasını etkileyebilir. Geniş grup atamalarını inceleyin. Zaman eşitleme hizmetinin gerekli haklarını koruyun."
+  ],
+  "lock": [
+    "Hesap ve oturum",
+    "Kilitleme eşiği",
+    "Etki alanındaki kullanıcıya uygulanan gerçek kilitleme ve süre koşullarını doğrulayın."
+  ],
+  "length": [
+    "Hesap ve oturum",
+    "En kısa parola",
+    "Bu cihaz ayarı etki alanı kullanıcılarının sonuç ilkesiyle aynı olmayabilir."
+  ],
+  "clear": [
+    "Hesap ve oturum",
+    "Geri çevrilebilir parola saklama",
+    "Bu ilkenin kapalı olduğunu doğrulayın. Parola içerikleri okunmaz."
+  ],
+  "complex": [
+    "Hesap ve oturum",
+    "Parola karmaşıklığı",
+    "Hesaba uygulanan ilkeyi ve alternatif parola korumalarını birlikte değerlendirin."
+  ],
+  "rdp": [
+    "Uzaktan erişim",
+    "Uzak Masaüstü",
+    "RDP kullanımını görev gereği erişim ihtiyacıyla karşılaştırın."
+  ],
+  "shadow": [
+    "Uzaktan erişim",
+    "RDP oturum denetimi",
+    "Onaysız oturum izleme, kullanıcının ekranındaki özel bilgileri açığa çıkarabilir. Yetkili destek personeli için kullanıcı onayını ve işlem kaydını tercih edin. RDP üyeliği tek başına oturum denetimi vermez."
+  ],
+  "disconnect": [
+    "Uzaktan erişim",
+    "Bağlantısı kesilen oturumlar",
+    "İş kaybını önleyecek bir oturum zaman aşımını kullanıcılarla değerlendirin."
+  ],
+  "nla": [
+    "Uzaktan erişim",
+    "RDP ön kimlik doğrulaması",
+    "Uzak Masaüstü kullanılacaksa NLA gereksinimini ve eski istemci uyumluluğunu doğrulayın."
+  ],
+  "remote": [
+    "Uzaktan erişim",
+    "Uzak Kayıt Defteri",
+    "Bu hizmeti kullanan yönetim uygulamalarını ve yetki kapsamını inceleyin."
+  ],
+  "vnc": [
+    "Uzaktan erişim",
+    "WinVNC4 hizmeti",
+    "Yalnız bu hizmet adı kontrol edilir. Kullanım amacını ve onaylı destek yazılımlarını doğrulayın."
+  ],
+  "rusers": [
+    "Uzaktan erişim",
+    "Uzak Masaüstü Kullanıcıları",
+    "Doğrudan üyeleri onaylı destek gruplarıyla karşılaştırın."
+  ],
+  "rlogon": [
+    "Uzaktan erişim",
+    "RDP oturum açma hakkı",
+    "Kapsamı yalnız yetkili kullanıcılarla sınırlayın. Yerel grup üyeliğini ve ret haklarını birlikte kontrol edin."
+  ],
+  "rdeny": [
+    "Uzaktan erişim",
+    "RDP oturum açma yasağı",
+    "Çakışan izin ve ret haklarını hesap düzeyinde inceleyin."
+  ],
+  "llmnr": [
+    "Ağ protokolleri",
+    "Yerel ad çözümleme",
+    "Çok noktaya yayınla ad çözümlemeyi kurumun DNS ilkesiyle karşılaştırın."
+  ],
+  "lm": [
+    "Ağ protokolleri",
+    "LAN Manager ilkesi",
+    "Kayıtlı değer protokolün kullanıldığını kanıtlamaz. Sürüme ve eski istemci uyumluluğuna bakın."
+  ],
+  "tls10C": [
+    "Ağ protokolleri",
+    "TLS 1.0 istemci",
+    "Eski istemci protokolünü gerektiren uygulamaları belirleyin."
+  ],
+  "tls10S": [
+    "Ağ protokolleri",
+    "TLS 1.0 sunucu",
+    "Schannel sunucu ayarını ve uygulamaların TLS 1.2 veya üstü desteğini doğrulayın."
+  ],
+  "tls11C": [
+    "Ağ protokolleri",
+    "TLS 1.1 istemci",
+    "Bağımlılıkları test ederek modern TLS sürümlerine geçin."
+  ],
+  "tls11S": [
+    "Ağ protokolleri",
+    "TLS 1.1 sunucu",
+    "Sunucunun TLS yapılandırmasını uygulama sahibiyle doğrulayın."
+  ],
+  "smbsign": [
+    "Ağ protokolleri",
+    "SMB sunucu imzası",
+    "İmzayı zorunlu tutmadan önce eski istemci uyumluluğunu kontrol edin."
+  ],
+  "smbclient": [
+    "Ağ protokolleri",
+    "SMB istemci imzası",
+    "Paylaşım hizmetlerindeki imza desteğini doğrulayın."
+  ],
+  "smb1": [
+    "Ağ protokolleri",
+    "SMBv1 sunucu",
+    "Eski cihaz bağımlılıklarını gidererek SMBv1 sunucu desteğini kapalı tutun."
+  ],
+  "guestnet": [
+    "Ağ protokolleri",
+    "Güvensiz SMB konuk oturumu",
+    "Kurumsal paylaşımlarda kimliği doğrulanmış erişim kullanın."
+  ],
+  "pslog": [
+    "İlkeler ve kayıtlar",
+    "PowerShell betik günlüğü",
+    "Kayıtların korunmasını ve hassas veri saklama koşullarını gözden geçirin."
+  ],
+  "gpover": [
+    "İlkeler ve kayıtlar",
+    "GPO sürümleri",
+    "AD ve SYSVOL sürümlerini Grup İlkesi Yönetimi üzerinden karşılaştırın. Bir fark kalıcı çoğaltma arızasını kanıtlamaz."
+  ],
+  "gpoerr": [
+    "İlkeler ve kayıtlar",
+    "GPO tercih hataları",
+    "Bilgisayar kapsamındaki Türkçe ve İngilizce hata kodlarını, ilgili ilke öğesi ve olay günlüğüyle birlikte doğrulayın."
+  ],
+  "logclear": [
+    "İlkeler ve kayıtlar",
+    "Güvenlik günlüğü temizleme",
+    "Güvenlik günlüğünün temizlendiği zamanı yetkili bakım kaydıyla karşılaştırın."
+  ],
+  "groupchange": [
+    "İlkeler ve kayıtlar",
+    "Yerel grup değişikliği",
+    "Her olay yönetici grubunu ilgilendirmez. Onaylı değişikliklerle karşılaştırın."
+  ],
+  "audit": [
+    "İlkeler ve kayıtlar",
+    "Denetim ilkesi değişikliği",
+    "İlke güncellemeleri sırasında da oluşabilir. Değişiklik kaydını inceleyin."
+  ],
+  "gpfail": [
+    "İlkeler ve kayıtlar",
+    "İlke işleme hataları",
+    "Grup İlkesi olaylarını etki alanına bağlantı durumuyla karşılaştırın."
+  ],
+  "gpext": [
+    "İlkeler ve kayıtlar",
+    "Grup İlkesi uzantıları",
+    "Olay Görüntüleyicisi üzerinden etkilenen uzantıyı belirleyin."
+  ],
+  "laps": [
+    "İlkeler ve kayıtlar",
+    "LAPS işlem olayları",
+    "10005 işleme hatasıdır. 10101–10104 için çakışan hesap işlemlerini inceleyin."
+  ],
+  "backup": [
+    "İlkeler ve kayıtlar",
+    "LAPS yedekleme olayı",
+    "10018 AD, 10029 Entra ID için başarı kaydıdır. Sonraki hataları da kontrol edin."
+  ],
+  "avhit": [
+    "İlkeler ve kayıtlar",
+    "Defender algılama kaydı",
+    "Koruma geçmişindeki çözüm durumunu denetleyin. Geçmiş bir algılama hâlen etkin tehdit anlamına gelmez."
+  ],
+  "avoff": [
+    "İlkeler ve kayıtlar",
+    "Gerçek zamanlı koruma olayı",
+    "Geçmişteki kapatma olayını güncel koruma ve bakım kayıtlarıyla karşılaştırın."
+  ],
+  "wufail": [
+    "İlkeler ve kayıtlar",
+    "Güncelleme hatası",
+    "Ardından başarılı kurulum gerçekleşmiş olabilir. Güncelleme geçmişini kontrol edin."
+  ]
+}

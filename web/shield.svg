@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="535" viewBox="0 0 670 535" fill="none">
+<defs>
+<radialGradient id="halo"><stop stop-color="#167889" stop-opacity=".55"/><stop offset="1" stop-color="#083949" stop-opacity="0"/></radialGradient>
+<radialGradient id="fade"><stop offset=".35" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x1=".15" x2=".68" y2="1"><stop stop-color="#46f1d4"/><stop offset=".19" stop-color="#126675"/><stop offset=".58" stop-color="#10304a"/><stop offset=".9" stop-color="#145264"/><stop offset="1" stop-color="#4deed1"/></linearGradient>
+<linearGradient id="edge" x1=".12" x2=".91" y2=".94"><stop stop-color="#88fff4"/><stop offset=".3" stop-color="#24a5ac"/><stop offset=".55" stop-color="#37c5ca"/><stop offset=".72" stop-color="#befff0"/><stop offset="1" stop-color="#18879c"/></linearGradient>
+<linearGradient id="shine" x2="1" y1=".12" y2=".76"><stop stop-color="#40bbbf"/><stop offset=".48" stop-color="#1a717e"/><stop offset="1" stop-color="#092339"/></linearGradient>
+<linearGradient id="tick" x1=".2" y1=".1" x2=".7" y2=".85"><stop stop-color="#eefffb"/><stop offset="1" stop-color="#47efc6"/></linearGradient>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0H36" stroke="#59cedb" stroke-width=".65" opacity=".38"/><circle r="1.7" fill="#4dced6"/></pattern>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#adfff6" opacity=".25"/></pattern>
+<mask id="h"><ellipse cx="335" cy="267" rx="334" ry="265" fill="url(#fade)"/></mask>
+<filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+<path id="s" d="M330 101Q340 96 350 101L472 151Q481 154 480 165L476 250C473 334 416 390 349 428Q340 433 331 428C264 390 207 334 204 250L200 165Q199 154 208 151Z"/>
+<path id="check" d="m281 253 41 41 83-89" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="node"><circle r="13" fill="#25ffcd" opacity=".36" filter="url(#soft)"/><circle r="6" stroke="#6afddd" stroke-width="1.2" fill="#0c2941"/><circle r="2.6" fill="#aaffed"/></g>
+</defs>
+<ellipse cx="335" cy="270" rx="335" ry="265" fill="url(#halo)"/>
+<g mask="url(#h)"><rect width="670" height="535" fill="url(#grid)" opacity=".7"/>
+<g stroke="#4ad7c3" opacity=".33"><circle cx="340" cy="267" r="230"/><circle cx="340" cy="267" r="203" stroke-dasharray="2 6"/><circle cx="340" cy="267" r="199"/><circle cx="340" cy="267" r="181" stroke-dasharray="2 10" stroke-width="5"/>
+<path d="M40 236h86l35-35h60M67 338h48l35-35h103m211-86h65l40-40h65M415 334h85l28 28h82M87 140h75l35 35h50M440 274h103l32-32h54" stroke-width="1.4"/></g>
+<g stroke="#a2ffed" opacity=".75" stroke-width="2"><path d="M340 38a229 229 0 0 1 97 21M132 366a230 230 0 0 0 98 103M548 365a229 229 0 0 0 19-72" /></g></g>
+<use href="#node" x="132" y="236"/><use href="#node" x="162" y="140"/><use href="#node" x="529" y="217"/><use href="#node" x="528" y="362"/><use href="#node" x="146" y="307"/>
+<use href="#s" fill="#2bfff2" filter="url(#blur)" opacity=".32" transform="translate(0 6)"/>
+<use href="#s" fill="#092233" stroke="#1aa4ab" stroke-width="3" transform="translate(0 14)"/>
+<use href="#s" fill="#123d4d" stroke="#32717f" stroke-width="6" transform="translate(0 7)"/>
+<use href="#s" fill="url(#glass)" stroke="url(#edge)" stroke-width="4"/>
+<g transform="translate(340 265) scale(.91) translate(-340 -265)"><use href="#s" fill="url(#shine)" stroke="#051e30" stroke-width="5"/><use href="#s" fill="url(#dots)" stroke="url(#edge)" stroke-width="2"/>
+<path d="M340 100v330C265 393 207 330 204 250L200 165Q199 154 208 151Z" fill="#4ae0c5" opacity=".1"/>
+<path d="M207 152 339 99l136 55Q350 175 205 279Z" fill="#cdfff8" opacity=".055"/></g>
+<use href="#check" stroke="#30ffcf" stroke-width="31" opacity=".46" filter="url(#blur)"/>
+<use href="#check" stroke="#075359" stroke-width="27" transform="translate(0 5)"/>
+<use href="#check" stroke="url(#tick)" stroke-width="25"/>
+<use href="#check" stroke="#fff" stroke-width="2" transform="translate(0 -7)" opacity=".5"/>
+<ellipse cx="340" cy="468" rx="118" ry="7" fill="#2fffd8" opacity=".23" filter="url(#blur)"/>
+<ellipse cx="340" cy="468" rx="101" ry="1" fill="#6fffe0" opacity=".45"/>
+</svg>
